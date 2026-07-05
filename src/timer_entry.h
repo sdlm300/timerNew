@@ -34,23 +34,23 @@ namespace timer {  // NOLINT
  * @note cancelled 为 std::atomic<bool>，支持跨线程无锁取消。
  */
 struct TimerEntryState {
-  /** @brief 定时器唯一标识符（自增分配）。 */
-  int64_t id;
+    /// 定时器唯一标识符（自增分配）
+    int64_t id;
 
-  /** @brief 到期时间点（steady_clock，单调时钟）。 */
-  std::chrono::steady_clock::time_point expire_time;
+    /// 到期时间点（steady_clock，单调时钟）
+    std::chrono::steady_clock::time_point expire_time;
 
-  /** @brief 定时间隔（毫秒），一次性定时器不使用此字段。 */
-  int64_t interval_ms;
+    /// 定时间隔（毫秒），一次性定时器不使用此字段
+    int64_t interval_ms;
 
-  /** @brief 是否为周期性定时器。 */
-  bool repeating;
+    /// 是否为周期性定时器
+    bool repeating;
 
-  /** @brief 到期时执行的回调函数。 */
-  std::function<void()> callback;
+    /// 到期时执行的回调函数
+    std::function<void()> callback;
 
-  /** @brief 取消标记，原子变量支持无锁跨线程取消。 */
-  std::atomic<bool> cancelled;
+    /// 取消标记，原子变量支持无锁跨线程取消
+    std::atomic<bool> cancelled;
 };
 
 /**
@@ -61,13 +61,13 @@ struct TimerEntryState {
  * 到期时间越早的条目优先级越高。
  */
 struct TimerEntryComparator {
-  bool operator()(const std::shared_ptr<TimerEntryState>& a,
-                  const std::shared_ptr<TimerEntryState>& b) const {
-    return a->expire_time > b->expire_time;
-  }
+    bool operator()(const std::shared_ptr<TimerEntryState>& a,
+                    const std::shared_ptr<TimerEntryState>& b) const {
+        return a->expire_time > b->expire_time;
+    }
 };
 
-/** @brief 定时器最小堆类型定义。 */
+/// 定时器最小堆类型定义
 using TimerHeap = std::priority_queue<
     std::shared_ptr<TimerEntryState>,
     std::vector<std::shared_ptr<TimerEntryState>>,

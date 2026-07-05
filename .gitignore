@@ -1,6 +1,11 @@
 # 构建产物
 build/
 
+# Doxygen 生成产物
+html/
+latex/
+Doxyfile
+
 # IDE 文件
 .vscode/
 .idea/
