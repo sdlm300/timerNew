@@ -152,11 +152,8 @@ class TimerHandle {
      */
     explicit TimerHandle(std::weak_ptr<TimerEntryState> state, int64_t id);
 
-    /// 定时器共享状态的弱引用
-    std::weak_ptr<TimerEntryState> state_;
-
-    /// 定时器唯一标识符
-    int64_t id_;
+    std::weak_ptr<TimerEntryState> state_;  ///< 定时器共享状态的弱引用
+    int64_t id_;                            ///< 定时器唯一标识符
 };
 
 /**

@@ -38,23 +38,12 @@ namespace timer {  // NOLINT
 
 /// @internal TimerManager 的私有实现结构
 struct TimerManager::Impl {
-    /// 定时器最小堆（按到期时间升序）
-    TimerHeap heap;
-
-    /// 保护堆和内部状态的互斥锁
-    std::mutex mutex;
-
-    /// 条件变量，用于事件循环等待和唤醒
-    std::condition_variable cv;
-
-    /// 事件循环后台线程
-    std::thread event_loop_thread;
-
-    /// 关闭标记，原子变量确保快速检查
-    std::atomic<bool> shutdown;
-
-    /// 定时器 ID 自增分配器
-    std::atomic<int64_t> next_id;
+    TimerHeap heap;                     ///< 定时器最小堆（按到期时间升序）
+    std::mutex mutex;                   ///< 保护堆和内部状态的互斥锁
+    std::condition_variable cv;         ///< 条件变量，用于事件循环等待和唤醒
+    std::thread event_loop_thread;      ///< 事件循环后台线程
+    std::atomic<bool> shutdown;         ///< 关闭标记，CAS 保证幂等
+    std::atomic<int64_t> next_id;       ///< 定时器 ID 自增分配器
 
     Impl() : shutdown(false), next_id(1) {}
 };
