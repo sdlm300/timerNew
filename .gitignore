@@ -1,0 +1,18 @@
+# 构建产物
+build/
+
+# IDE 文件
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 编译中间文件
+*.o
+*.obj
+*.exe
+
+# 静态库
+*.a
+*.lib
